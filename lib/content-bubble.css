@@ -1,0 +1,208 @@
+@import "./design-tokens.css";
+
+.vk-bubble {
+  position: fixed;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 20px);
+  padding: 5px 5px 5px 13px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 10px;
+  background: var(--paper-raised);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.12s ease,
+    transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0.12s;
+}
+
+.vk-bubble.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+}
+
+.vk-bubble *,
+.vk-bubble *::before,
+.vk-bubble *::after {
+  box-sizing: border-box;
+}
+
+.vk-word {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 170px;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vk-save {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  margin: 0;
+  padding: 0 11px 0 9px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--sage);
+  color: var(--sage-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    background 0.14s ease,
+    transform 0.1s ease;
+}
+
+.vk-save:hover {
+  background: var(--sage-hover);
+}
+
+.vk-save:active {
+  transform: scale(0.97);
+}
+
+.vk-save:focus-visible {
+  outline: 2px solid var(--sage-deep);
+  outline-offset: 2px;
+}
+
+.vk-save:disabled {
+  cursor: default;
+  transform: none;
+}
+
+.vk-save.is-done {
+  background: var(--sage-wash);
+  color: var(--sage-deep);
+}
+
+.vk-bubble.is-error .vk-save {
+  padding-right: 10px;
+  padding-left: 8px;
+  background: var(--danger-wash);
+  color: var(--danger);
+}
+
+.vk-bubble.is-error .vk-save:hover {
+  background: color-mix(in srgb, var(--danger-wash) 82%, var(--danger) 18%);
+}
+
+.vk-bubble.is-error .vk-save:focus-visible {
+  outline-color: var(--danger);
+}
+
+.vk-icon {
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vk-icon-check,
+.vk-icon-retry {
+  display: none;
+}
+
+.vk-save.is-done .vk-icon-plus {
+  display: none;
+}
+
+.vk-save.is-done .vk-icon-check {
+  display: block;
+}
+
+.vk-bubble.is-error .vk-icon-plus {
+  display: none;
+}
+
+.vk-bubble.is-error .vk-icon-retry {
+  display: block;
+}
+
+.vk-save.is-saving .vk-icon-plus {
+  animation: vk-pulse 0.8s ease-in-out infinite;
+}
+
+.vk-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Short, non-interactive messages: invalid selection or a full dictionary. */
+.vk-bubble.is-notice {
+  padding: 9px 13px;
+}
+
+.vk-bubble.is-notice .vk-save {
+  display: none;
+}
+
+.vk-bubble.is-notice .vk-word {
+  max-width: min(300px, calc(100vw - 48px));
+  overflow: visible;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+@keyframes vk-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vk-bubble,
+  .vk-save {
+    transition: none;
+  }
+
+  .vk-save.is-saving .vk-icon-plus {
+    animation: none;
+  }
+}
