@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vokabla – Sicherung</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <span class="brand">vokabla</span>
+        <span class="eyebrow">Sicherung</span>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <h1 id="page-title">Deine Wörter in Sicherheit.</h1>
+          <p class="lede">
+            Vokabla speichert alles nur auf diesem Gerät. Mit einer Sicherung
+            nimmst du dein Wörterbuch mit – oder holst es nach einer
+            Neuinstallation zurück.
+          </p>
+        </section>
+
+        <div
+          id="loading"
+          class="loading-panel"
+          role="status"
+          aria-live="polite"
+        >
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Sicherung wird vorbereitet …</span>
+        </div>
+
+        <section
+          id="load-error"
+          class="error-panel"
+          aria-labelledby="load-error-title"
+          hidden
+        >
+          <h2
+            id="load-error-title"
+            class="error-title focus-target"
+            tabindex="-1"
+          >
+            Das Wörterbuch konnte nicht geladen werden.
+          </h2>
+          <p id="load-error-text" class="body-text">
+            Vokabla konnte den lokalen Speicher nicht lesen. Versuche es noch
+            einmal.
+          </p>
+          <div class="actions">
+            <button id="retry-button" class="button button-primary" type="button">
+              Erneut laden
+            </button>
+          </div>
+        </section>
+
+        <div id="content" hidden>
+          <section class="inventory" aria-label="Dein Wörterbuch">
+            <div class="inventory-grid">
+              <div class="stat">
+                <span class="stat-value" id="stat-words">0</span>
+                <span class="stat-label">Wörter</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="stat-learning">0</span>
+                <span class="stat-label">Offen</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="stat-known">0</span>
+                <span class="stat-label">Sicher</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="stat-notes">0</span>
+                <span class="stat-label">Notizen</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="stat-sentences">0</span>
+                <span class="stat-label">Sätze</span>
+              </div>
+            </div>
+            <p id="inventory-empty" class="inventory-empty" hidden>
+              Noch keine Wörter gespeichert. Du kannst eine Sicherung einlesen,
+              sobald du eine hast.
+            </p>
+          </section>
+
+          <section class="sheet" aria-labelledby="export-title">
+            <div class="sheet-head">
+              <span class="sheet-num" aria-hidden="true">01</span>
+              <h2 id="export-title">Sicherung erstellen</h2>
+              <p class="sheet-lede">
+                Alles, was du in Vokabla gesammelt hast – zum Wiederherstellen
+                oder Nachlesen.
+              </p>
+            </div>
+            <div class="sheet-body">
+              <p class="body-text">
+                Die JSON-Datei enthält alles zum Wiederherstellen: Wörter,
+                Status, Notizen, Sätze und Quellen. Die Markdown-Datei ist eine
+                lesbare Lernliste für Notizen, andere Apps oder zum Ausdrucken.
+              </p>
+              <div class="actions">
+                <button
+                  id="export-button"
+                  class="button button-primary"
+                  type="button"
+                  aria-describedby="export-hint"
+                  disabled
+                >
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 4v11" />
+                    <path d="M8 11l4 4 4-4" />
+                    <path d="M5 19h14" />
+                  </svg>
+                  Sicherung herunterladen
+                </button>
+                <button
+                  id="export-markdown-button"
+                  class="button button-secondary"
+                  type="button"
+                  aria-describedby="export-hint"
+                  disabled
+                >
+                  Lernliste als Markdown
+                </button>
+              </div>
+              <p id="export-hint" class="field-hint">
+                Beide Dateien bleiben auf deinem Gerät.
+              </p>
+              <p
+                id="export-status"
+                class="inline-status"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></p>
+            </div>
+          </section>
+
+          <section class="sheet" aria-labelledby="import-title">
+            <div class="sheet-head">
+              <span class="sheet-num" aria-hidden="true">02</span>
+              <h2 id="import-title">Sicherung einlesen</h2>
+              <p class="sheet-lede">
+                Eine frühere Sicherung übernehmen – auf diesem Gerät oder auf
+                einem neuen.
+              </p>
+            </div>
+            <div class="sheet-body">
+              <div
+                id="dropzone"
+                class="dropzone"
+                role="group"
+                aria-labelledby="dropzone-title"
+                aria-describedby="dropzone-hint"
+              >
+                <svg class="dropzone-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 3h7l4 4v14H7z" />
+                  <path d="M14 3v4h4" />
+                  <path d="M12 11v6" />
+                  <path d="M9.5 14.5L12 17l2.5-2.5" />
+                </svg>
+                <p id="dropzone-title" class="dropzone-title">
+                  Sicherung hier ablegen
+                </p>
+                <p class="dropzone-sep">oder</p>
+                <button
+                  id="choose-file"
+                  class="button button-secondary"
+                  type="button"
+                >
+                  Datei wählen
+                </button>
+                <input
+                  id="file-input"
+                  class="visually-hidden"
+                  type="file"
+                  accept=".json,application/json"
+                  tabindex="-1"
+                  aria-hidden="true"
+                />
+                <p id="dropzone-hint" class="field-hint">
+                  Eine JSON-Datei, die Vokabla zuvor gesichert hat.
+                </p>
+              </div>
+
+              <p
+                id="import-error"
+                class="notice notice-error focus-target"
+                role="alert"
+                tabindex="-1"
+                hidden
+              ></p>
+
+              <section
+                id="preview"
+                class="preview"
+                aria-labelledby="preview-title"
+                hidden
+              >
+                <h3
+                  id="preview-title"
+                  class="preview-title focus-target"
+                  tabindex="-1"
+                ></h3>
+                <p id="preview-file" class="preview-file"></p>
+                <ul
+                  id="preview-summary"
+                  class="summary-grid"
+                  aria-label="Vorschau der Übernahme"
+                ></ul>
+                <ul id="preview-extra" class="summary-extra" hidden></ul>
+                <ul id="preview-warnings" class="warnings" hidden></ul>
+                <p id="preview-note" class="preview-note" hidden></p>
+                <div class="actions">
+                  <button
+                    id="merge-button"
+                    class="button button-primary"
+                    type="button"
+                  >
+                    Zusammenführen
+                  </button>
+                  <button
+                    id="cancel-import"
+                    class="button button-secondary"
+                    type="button"
+                  >
+                    Abbrechen
+                  </button>
+                </div>
+              </section>
+
+              <p
+                id="import-result"
+                class="notice notice-success focus-target"
+                role="status"
+                aria-live="polite"
+                tabindex="-1"
+                hidden
+              ></p>
+
+              <div class="rules-wrap">
+                <h3 class="rules-title">So wird zusammengeführt</h3>
+                <ul class="rules">
+                  <li>
+                    Neue Wörter kommen dazu. Vorhandene Wörter werden ergänzt,
+                    nicht überschrieben.
+                  </li>
+                  <li>
+                    Eine Notiz wird nur übernommen, wenn bei dir noch keine
+                    steht.
+                  </li>
+                  <li>
+                    „Sicher“ bleibt „Sicher“: Ein als sicher markiertes Wort
+                    wird nicht wieder auf offen gesetzt.
+                  </li>
+                  <li>
+                    Pro Wort bleiben höchstens drei Belege – die neuesten.
+                    Insgesamt passen bis zu 500 Wörter ins Wörterbuch.
+                  </li>
+                  <li>
+                    Eine ungültige Datei ändert nichts. Es gibt keine
+                    Teilimporte.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>Vokabla speichert nur auf diesem Gerät.</span>
+        <span>Diese Seite kann danach geschlossen werden.</span>
+      </footer>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
