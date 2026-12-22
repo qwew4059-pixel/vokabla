@@ -1,0 +1,66 @@
+/*
+ * Shared visual values for every Vokabla surface: popup, selection bubble
+ * and backup page. `.vk-bubble` lives in a shadow root, so it gets the same
+ * tokens directly instead of inheriting them from the page.
+ */
+:root,
+.vk-bubble {
+  color-scheme: light;
+  --paper: #f4f1e8;
+  --paper-raised: #fbf9f3;
+  --ink: #23251f;
+  --ink-2: #55594b;
+  --ink-3: #666b5c;
+  --hairline: #ddd8c8;
+  --hairline-strong: #c6c0ad;
+  --sage: #b9cfa8;
+  --sage-hover: #c7dab8;
+  --sage-ink: #1f2b18;
+  --sage-deep: #48603b;
+  --sage-wash: #e4ebd8;
+  --sage-mark: #dfe8d2;
+  --danger: #9d4634;
+  --danger-wash: #f3e2dc;
+  --hover: rgba(35, 37, 31, 0.06);
+  --toast-bg: #23251f;
+  --toast-ink: #f4f1e8;
+  --toast-action: #b9cfa8;
+  --shadow-float:
+    0 10px 28px rgba(38, 34, 20, 0.18), 0 1px 3px rgba(38, 34, 20, 0.08);
+  --shadow-subtle: 0 1px 2px rgba(38, 34, 20, 0.06);
+  --serif:
+    Georgia, Gelasio, "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
+    "Noto Serif", "DejaVu Serif", serif;
+  --sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+    "Liberation Sans", "DejaVu Sans", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  .vk-bubble {
+    color-scheme: dark;
+    --paper: #171914;
+    --paper-raised: #20231c;
+    --ink: #ece9dd;
+    --ink-2: #b3b2a2;
+    --ink-3: #979788;
+    --hairline: #2e3228;
+    --hairline-strong: #454b3c;
+    --sage: #9db88c;
+    --sage-hover: #abc69a;
+    --sage-ink: #16200f;
+    --sage-deep: #a9c298;
+    --sage-wash: #262e20;
+    --sage-mark: #2b3424;
+    --danger: #e79a85;
+    --danger-wash: #3a2620;
+    --hover: rgba(236, 233, 221, 0.07);
+    --toast-bg: #ece9dd;
+    --toast-ink: #1c1e18;
+    --toast-action: #3f5a32;
+    --shadow-float:
+      0 12px 32px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+}

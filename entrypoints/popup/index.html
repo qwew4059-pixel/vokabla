@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vokabla öffnen</title>
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="6.5" />
+        <path d="M16 16l4.5 4.5" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M5 12.5l4.5 4.5L19 7.5" />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="M6 9l6 6 6-6" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M13 5h6v6M19 5l-8 8M11 6H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-4" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+    </svg>
+
+    <div class="app">
+      <header id="topbar" class="topbar">
+        <span class="brand">vokabla</span>
+        <div class="top-actions">
+          <button
+            id="add-open"
+            class="top-action top-action-add"
+            type="button"
+            title="Wort manuell hinzufügen"
+            aria-label="Wort hinzufügen"
+            hidden
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+          </button>
+          <button
+            id="practice-open"
+            class="top-action top-action-practice"
+            type="button"
+            title="Offene Wörter üben"
+            hidden
+          >
+            Üben <span id="practice-count" class="top-action-count">0</span>
+          </button>
+          <button
+            id="backup-open"
+            class="top-action"
+            type="button"
+            title="Sicherung erstellen oder einlesen"
+            hidden
+          >
+            Sicherung
+          </button>
+        </div>
+      </header>
+
+      <section id="loading" class="status-view" role="status" aria-live="polite">
+        <span class="loading-mark" aria-hidden="true"></span>
+        <p class="status-text">Wörterbuch wird geladen …</p>
+      </section>
+
+      <section id="error-state" class="status-view" aria-labelledby="error-title" hidden>
+        <h1 id="error-title" class="status-title">Wörterbuch nicht erreichbar.</h1>
+        <p class="status-text">
+          Vokabla konnte deine Wörter gerade nicht laden. Versuche es noch einmal.
+        </p>
+        <button id="retry-load" class="button-primary" type="button">
+          Erneut laden
+        </button>
+      </section>
+
+      <section id="library" class="library" aria-label="Dein Wörterbuch" hidden>
+        <div class="search">
+          <svg class="icon search-icon" aria-hidden="true">
+            <use href="#i-search"></use>
+          </svg>
+          <input
+            id="search"
+            type="search"
+            placeholder="Wort, Satz, Notiz oder Quelle suchen"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Wörterbuch durchsuchen"
+          />
+          <button
+            id="clear-search"
+            class="clear-search"
+            type="button"
+            aria-label="Suche leeren"
+            title="Suche leeren"
+            hidden
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+          </button>
+        </div>
+
+        <div class="tabs" role="group" aria-label="Wörter filtern">
+          <button
+            class="tab is-active"
+            type="button"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            Alle <span class="tab-count" data-count="all">0</span>
+          </button>
+          <button
+            class="tab"
+            type="button"
+            data-filter="learning"
+            aria-pressed="false"
+          >
+            Offen <span class="tab-count" data-count="learning">0</span>
+          </button>
+          <button
+            class="tab"
+            type="button"
+            data-filter="known"
+            aria-pressed="false"
+          >
+            Sicher <span class="tab-count" data-count="known">0</span>
+          </button>
+        </div>
+
+        <p id="result-info" class="result-info" role="status" aria-live="polite" hidden></p>
+
+        <div class="list-wrap">
+          <ul id="words" class="words" aria-label="Gespeicherte Wörter"></ul>
+        </div>
+
+        <div id="no-results" class="empty no-results" hidden>
+          <p class="empty-title">Nichts gefunden.</p>
+          <p class="empty-lede">
+            Versuche eine andere Suche oder zeige wieder alle Wörter.
+          </p>
+          <button id="reset-filters" class="text-button" type="button">
+            Filter zurücksetzen
+          </button>
+        </div>
+      </section>
+
+      <section id="practice" class="practice" aria-label="Offene Wörter üben" hidden>
+        <header class="practice-head">
+          <div class="practice-meta">
+            <span class="practice-kicker">Üben</span>
+            <span id="practice-progress" class="practice-progress">1 von 1</span>
+          </div>
+          <button id="practice-exit" class="button-quiet practice-exit" type="button">
+            Beenden
+          </button>
+        </header>
+        <div class="practice-bar" aria-hidden="true">
+          <span id="practice-bar-fill" class="practice-bar-fill"></span>
+        </div>
+        <div id="practice-body" class="practice-body"></div>
+      </section>
+
+      <section id="add-view" class="add-view" aria-labelledby="add-title" hidden>
+        <header class="add-head">
+          <h2 id="add-title" class="add-title">Wort hinzufügen</h2>
+          <button id="add-cancel" class="button-quiet add-cancel" type="button">
+            Abbrechen
+          </button>
+        </header>
+        <form id="add-form" class="add-form" novalidate>
+          <div class="field">
+            <label for="add-word">Wort oder kurze Wendung</label>
+            <input
+              id="add-word"
+              name="word"
+              type="text"
+              maxlength="64"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="z. B. Fernweh"
+            />
+          </div>
+          <div class="field">
+            <label for="add-context">
+              Satz <span class="field-optional">optional</span>
+            </label>
+            <textarea
+              id="add-context"
+              name="context"
+              rows="2"
+              maxlength="280"
+              placeholder="Der Satz, in dem das Wort vorkommt"
+            ></textarea>
+          </div>
+          <div class="field">
+            <label for="add-source">
+              Quelle <span class="field-optional">optional</span>
+            </label>
+            <input
+              id="add-source"
+              name="source"
+              type="text"
+              maxlength="2048"
+              autocomplete="off"
+              placeholder="Buch, Zeitschrift oder Link"
+            />
+          </div>
+          <div class="field">
+            <label for="add-note">
+              Notiz <span class="field-optional">optional</span>
+            </label>
+            <textarea
+              id="add-note"
+              name="note"
+              rows="2"
+              maxlength="500"
+              placeholder="Was bedeutet das Wort für dich?"
+            ></textarea>
+            <div class="field-foot add-field-foot">
+              <span class="note-count" id="add-note-count">0/500</span>
+            </div>
+          </div>
+          <p id="add-error" class="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button
+              id="add-submit"
+              class="button-primary add-submit"
+              type="submit"
+            >
+              Wort speichern
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section
+        id="empty"
+        class="empty"
+        aria-labelledby="empty-title"
+        tabindex="-1"
+        hidden
+      >
+        <h1 id="empty-title" class="empty-title">Noch keine Wörter.</h1>
+        <p class="empty-lede">
+          Wörter, die du beim Lesen festhalten oder selbst eintragen willst,
+          landen hier.
+        </p>
+        <ol class="steps">
+          <li>
+            <span class="step-num" aria-hidden="true">1</span>
+            <span>Wort oder kurze Wendung auf einer Webseite markieren</span>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2</span>
+            <span>Im kleinen Fenster auf <strong>Speichern</strong> klicken</span>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">3</span>
+            <span>Hier mit Satz und Quelle nachlesen und wiederholen</span>
+          </li>
+        </ol>
+        <div class="empty-extra">
+          <button id="empty-add" class="button-secondary" type="button">
+            Wort hinzufügen
+          </button>
+          <p class="shortcut-hint">
+            <kbd>Alt</kbd> + <kbd>S</kbd> speichert eine Markierung direkt.
+          </p>
+          <button id="empty-backup" class="text-button" type="button">
+            Sicherung einlesen
+          </button>
+        </div>
+      </section>
+
+      <div id="toast" class="toast" hidden>
+        <span id="toast-text" role="status" aria-live="polite"></span>
+        <button id="toast-action" class="toast-action" type="button" hidden>
+          Rückgängig
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
