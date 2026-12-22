@@ -1,0 +1,21 @@
+{
+  "name": "vokabla",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Save unknown words while reading, with their sentence and source.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "bun --bun x wxt",
+    "build": "bun --bun x wxt build",
+    "zip": "bun --bun x wxt zip",
+    "typecheck": "bun --bun x wxt prepare && bun --bun x tsc --noEmit",
+    "test": "bun test",
+    "postinstall": "bun --bun x wxt prepare"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.0",
+    "typescript": "^5.9.0",
+    "wxt": "^0.21.5"
+  }
+}
